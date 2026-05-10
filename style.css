@@ -1,0 +1,943 @@
+:root {
+  /* Tipografia */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Source Code Pro', 'Courier New', monospace;
+
+  /* Transição global de tema */
+  --transition-theme: 0.35s ease;
+}
+
+/* — TEMA CLARO (Lain / The Wired) — */
+[data-theme="light"] {
+  --bg-primary: #f4f2ef;
+  --bg-secondary: #eae7e1;
+  --bg-card: #ffffff;
+  --bg-header: rgba(244, 242, 239, 0.92);
+  --bg-input: #ffffff;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #5a5a5a;
+  --text-muted: #8a8a8a;
+
+  --accent: #5b7a5e;
+  --accent-hover: #4a6a4d;
+  --accent-glow: rgba(91, 122, 94, 0.15);
+
+  --highlight: #6b8f6e;
+  --terminal-prompt: #5b7a5e;
+  --terminal-path: #7a6b5a;
+
+  --border-color: #d4d0ca;
+  --border-light: #e8e5df;
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  --tag-bg: #e8f0e8;
+  --tag-color: #4a6a4d;
+  --status-bg: #fff3e0;
+  --status-color: #8a6d3b;
+  --status-done-bg: #e8f5e9;
+  --status-done-color: #2e7d32;
+
+  --error-color: #c0392b;
+  --success-color: #27ae60;
+
+  --modal-bg: #1e1e1e;
+  --modal-text: #c8c8c8;
+  --modal-bar: #2d2d2d;
+
+  --scrollbar-track: #eae7e1;
+  --scrollbar-thumb: #c4c0ba;
+
+  --overlay-bg: rgba(0, 0, 0, 0.4);
+}
+
+/* — TEMA ESCURO (Evangelion / NERV) — */
+[data-theme="dark"] {
+  --bg-primary: #0a0a0c;
+  --bg-secondary: #111115;
+  --bg-card: #16161a;
+  --bg-header: rgba(10, 10, 12, 0.95);
+  --bg-input: #111115;
+
+  --text-primary: #e8e6e3;
+  --text-secondary: #a8a6a3;
+  --text-muted: #6a6a6a;
+
+  --accent: #ff6a00;
+  --accent-hover: #ff8c33;
+  --accent-glow: rgba(255, 106, 0, 0.2);
+
+  --highlight: #ff6a00;
+  --terminal-prompt: #ff6a00;
+  --terminal-path: #7b68ee;
+
+  --border-color: #2a2a2e;
+  --border-light: #1e1e22;
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 4px 20px rgba(255, 106, 0, 0.15);
+
+  --tag-bg: rgba(255, 106, 0, 0.12);
+  --tag-color: #ff6a00;
+  --status-bg: rgba(123, 104, 238, 0.12);
+  --status-color: #7b68ee;
+  --status-done-bg: rgba(0, 230, 118, 0.1);
+  --status-done-color: #00e676;
+
+  --error-color: #ff5252;
+  --success-color: #00e676;
+
+  --modal-bg: #0a0a0c;
+  --modal-text: #c8c8c8;
+  --modal-bar: #1a1a1e;
+
+  --scrollbar-track: #111115;
+  --scrollbar-thumb: #2a2a2e;
+
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+}
+
+/* -------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  transition: background-color var(--transition-theme), color var(--transition-theme);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar customizada */
+body::-webkit-scrollbar {
+  width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* -------------------------------------------------------
+   3. HEADER / NAVEGAÇÃO
+   ------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 60px;
+}
+
+/* Logo */
+.nav__logo {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  transition: color var(--transition-theme);
+}
+
+.nav__logo-bracket {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* Menu de navegação — Mobile: hidden por padrão */
+.nav__menu {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transform: translateY(-120%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s, background-color var(--transition-theme);
+}
+
+/* Menu aberto */
+.nav__menu.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  transition: color 0.2s, background-color 0.2s;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+}
+
+.nav__link:hover,
+.nav__link.active {
+  color: var(--accent);
+  background-color: var(--accent-glow);
+}
+
+/* Controles */
+.nav__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Botão de tema */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--accent-glow);
+}
+
+/* Mostrar/ocultar ícones conforme tema */
+[data-theme="light"] .theme-toggle__icon--moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+/* Hamburger */
+.nav__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 6px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.nav__toggle:hover {
+  border-color: var(--accent);
+}
+
+.nav__toggle-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--text-secondary);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s, background-color 0.2s;
+}
+
+/* Hamburger animado quando aberto */
+.nav__toggle.active .nav__toggle-bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+  background-color: var(--accent);
+}
+
+.nav__toggle.active .nav__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle.active .nav__toggle-bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+  background-color: var(--accent);
+}
+
+/* -------------------------------------------------------
+   4. SEÇÕES
+   ------------------------------------------------------- */
+.section {
+  padding: 5rem 0 3rem;
+  min-height: 60vh;
+  transition: background-color var(--transition-theme);
+}
+
+.section--hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+}
+
+/* Alternar background entre seções */
+.section:nth-child(even) {
+  background-color: var(--bg-secondary);
+}
+
+/* Label decorativo de terminal */
+.section__terminal-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.terminal-prompt {
+  color: var(--terminal-prompt);
+  font-weight: 600;
+}
+
+.terminal-path {
+  color: var(--terminal-path);
+}
+
+.section__title {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.section__title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* -------------------------------------------------------
+   5. HERO (Sobre Mim)
+   ------------------------------------------------------- */
+.hero__title {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+.highlight {
+  color: var(--highlight);
+  font-weight: 600;
+}
+
+.hero__alias {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.hero__info p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  max-width: 600px;
+}
+
+.terminal-line {
+  margin-top: 2rem;
+  color: var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  overflow: hidden;
+  opacity: 0.5;
+}
+
+/* -------------------------------------------------------
+   6. CARDS (Formação)
+   ------------------------------------------------------- */
+.formation-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.3s, transform 0.3s, background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background-color: var(--tag-bg);
+  color: var(--tag-color);
+}
+
+.card__status {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background-color: var(--status-bg);
+  color: var(--status-color);
+}
+
+.card__status--done {
+  background-color: var(--status-done-bg);
+  color: var(--status-done-color);
+}
+
+.card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.card__institution {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.card__link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+/* -------------------------------------------------------
+   7. PORTFÓLIO
+   ------------------------------------------------------- */
+.portfolio__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.portfolio__github-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-primary);
+  padding: 1.25rem 2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  transition: border-color 0.3s, box-shadow 0.3s, background-color var(--transition-theme), transform 0.3s;
+}
+
+.portfolio__github-link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--card-shadow-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.portfolio__github-icon {
+  flex-shrink: 0;
+}
+
+/* Terminal de mensagem */
+.portfolio__message {
+  width: 100%;
+}
+
+.portfolio__message-terminal {
+  background-color: var(--modal-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.terminal-window__dots {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background-color: var(--modal-bar);
+}
+
+.terminal-window__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-window__dots span:nth-child(1) {
+  background-color: #ff5f56;
+}
+
+.terminal-window__dots span:nth-child(2) {
+  background-color: #ffbd2e;
+}
+
+.terminal-window__dots span:nth-child(3) {
+  background-color: #27c93f;
+}
+
+.portfolio__message-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--modal-text);
+  padding: 1.25rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+}
+
+.highlight-block {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------
+   8. FORMULÁRIO DE CONTATO
+   ------------------------------------------------------- */
+.contact-form {
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color var(--transition-theme);
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input--textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Estado de erro no input */
+.form-input.error {
+  border-color: var(--error-color);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+.form-error {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--error-color);
+  margin-top: 0.35rem;
+  min-height: 1rem;
+}
+
+/* Botão de envio */
+.form-submit {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.form-submit:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.form-submit:active {
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------
+   9. FOOTER
+   ------------------------------------------------------- */
+.footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  transition: border-color var(--transition-theme);
+}
+
+.footer__text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.footer__sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* -------------------------------------------------------
+   10. MODAL
+   ------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background-color: var(--modal-bg);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.modal-overlay.visible .modal {
+  transform: scale(1) translateY(0);
+}
+
+.modal__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background-color: var(--modal-bar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.modal__titlebar-text {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.modal__body {
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--modal-text);
+}
+
+.modal__line {
+  margin-bottom: 0.5rem;
+}
+
+.modal__line--output {
+  color: var(--text-muted);
+}
+
+.modal__line--success {
+  color: var(--success-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.modal__line--cursor {
+  margin-top: 1rem;
+}
+
+.modal__actions {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.modal__close-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  width: 100%;
+  padding: 0.7rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-weight: 600;
+}
+
+.modal__close-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* -------------------------------------------------------
+   11. ANIMAÇÕES E UTILITÁRIOS
+   ------------------------------------------------------- */
+
+/* Cursor piscante (estilo terminal) */
+.blink {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Animação de entrada (fade-in + slide-up) */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------
+   12. EFEITOS DO TEMA ESCURO (EVA / NERV)
+   ------------------------------------------------------- */
+
+/* Scanline sutil no tema escuro */
+[data-theme="dark"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px);
+}
+
+/* Borda neon nos cards no tema escuro */
+[data-theme="dark"] .card:hover {
+  border-color: var(--accent);
+}
+
+/* Header glow no tema escuro */
+[data-theme="dark"] .header {
+  border-bottom-color: rgba(255, 106, 0, 0.15);
+}
+
+/* Label de terminal com cor accent no tema escuro */
+[data-theme="dark"] .section__terminal-label {
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+/* GitHub link glow */
+[data-theme="dark"] .portfolio__github-link:hover {
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.15);
+}
+
+/* Form input glow */
+[data-theme="dark"] .form-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.15);
+}
+
+/* NERV stripe decorativo no hero (tema escuro) */
+[data-theme="dark"] .section--hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+[data-theme="dark"] .section--hero {
+  position: relative;
+}
+
+/* -------------------------------------------------------
+   13. RESPONSIVIDADE — DESKTOP (min-width: 768px)
+   ------------------------------------------------------- */
+@media (min-width: 768px) {
+
+  /* Navegação horizontal em desktop */
+  .nav__menu {
+    position: static;
+    width: auto;
+    background-color: transparent;
+    border-bottom: none;
+    padding: 0;
+    flex-direction: row;
+    gap: 0.25rem;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Ocultar hamburger no desktop */
+  .nav__toggle {
+    display: none;
+  }
+
+  /* Hero mais espaçoso */
+  .hero__title {
+    font-size: 2.2rem;
+  }
+
+  /* Grid de formação */
+  .formation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Seção title maior */
+  .section__title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Desktop grande */
+@media (min-width: 1024px) {
+  .hero__title {
+    font-size: 2.6rem;
+  }
+
+  .container {
+    max-width: 960px;
+  }
+}

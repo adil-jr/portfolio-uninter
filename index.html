@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Adilson Francisco Reis e Sousa Júnior (adyu) — Analista de Implantação e Integração.">
+  <title>adyu — Portfólio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+  <!-- HEADER / NAVEGAÇÃO FIXA -->
+  <header id="header" class="header">
+    <nav class="nav">
+      <a href="#sobre" class="nav__logo"><span class="nav__logo-bracket">[</span>adyu<span class="nav__logo-bracket">]</span></a>
+      <ul id="nav-menu" class="nav__menu">
+        <li><a href="#sobre" class="nav__link" data-section="sobre">Sobre</a></li>
+        <li><a href="#formacao" class="nav__link" data-section="formacao">Formação</a></li>
+        <li><a href="#portfolio" class="nav__link" data-section="portfolio">Portfólio</a></li>
+        <li><a href="#contato" class="nav__link" data-section="contato">Contato</a></li>
+      </ul>
+      <div class="nav__controls">
+        <!-- Botão de tema -->
+        <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <!-- Hamburger mobile -->
+        <button id="nav-toggle" class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SEÇÃO 1: SOBRE MIM -->
+    <section id="sobre" class="section section--hero">
+      <div class="container">
+        <div class="section__terminal-label"><span class="terminal-prompt">~$</span> cat sobre_mim.txt</div>
+        <h1 class="hero__title">Olá, sou <span class="highlight">Adilson Francisco Reis e Sousa Júnior</span></h1>
+        <p class="hero__alias"><span class="terminal-prompt">&gt;</span> também conhecido como <strong>adyu</strong></p>
+        <div class="hero__info">
+          <p>Sou <strong>Analista de Implantação e Integração</strong> e moro em <strong>Laranjal do Jari, Amapá</strong>.</p>
+          <p>Apaixonado por <strong>cinema asiático</strong>, com destaque para as obras de diretores como <span class="highlight">Wong Kar Wai</span>, <span class="highlight">Hong Sang Soo</span> e <span class="highlight">Ryusuke Hamaguchi</span>.</p>
+        </div>
+        <div class="terminal-line" aria-hidden="true"><span>—————————————————————————————————</span></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: FORMAÇÃO -->
+    <section id="formacao" class="section">
+      <div class="container">
+        <div class="section__terminal-label"><span class="terminal-prompt">~$</span> cat formacao.log</div>
+        <h2 class="section__title">Formação</h2>
+        <div class="formation-grid">
+          <article class="card">
+            <div class="card__header"><span class="card__tag">GRADUAÇÃO</span><span class="card__status">em andamento</span></div>
+            <h3 class="card__title">Bacharelado em Ciência da Computação</h3>
+            <p class="card__institution">UNINTER — Centro Universitário Internacional</p>
+          </article>
+          <article class="card">
+            <div class="card__header"><span class="card__tag">CERTIFICAÇÃO</span><span class="card__status card__status--done">concluída</span></div>
+            <h3 class="card__title">OCI Foundations Associate</h3>
+            <p class="card__institution">Oracle</p>
+            <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=1750DF3A1AE57AA1FE4466D02C4EA50EB00DAB59662DF12FF9FA17CE22D7ADB6" class="card__link" target="_blank" rel="noopener noreferrer"><span class="terminal-prompt">&gt;</span> Verificar credencial ↗</a>
+          </article>
+          <article class="card">
+            <div class="card__header"><span class="card__tag">CERTIFICAÇÃO</span><span class="card__status card__status--done">concluída</span></div>
+            <h3 class="card__title">Google Cloud Computing Foundations Certificate</h3>
+            <p class="card__institution">Google Cloud</p>
+            <a href="https://www.credly.com/badges/5b0fec5d-b129-4750-b7a5-737b4d278d8e" class="card__link" target="_blank" rel="noopener noreferrer"><span class="terminal-prompt">&gt;</span> Verificar credencial ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: PORTFÓLIO -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section__terminal-label"><span class="terminal-prompt">~$</span> ls ~/projetos/</div>
+        <h2 class="section__title">Portfólio</h2>
+        <div class="portfolio__content">
+          <a href="https://github.com/adil-jr" class="portfolio__github-link" target="_blank" rel="noopener noreferrer" id="github-link">
+            <svg class="portfolio__github-icon" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <span>github.com/adil-jr</span>
+          </a>
+          <div class="portfolio__message">
+            <div class="portfolio__message-terminal">
+              <div class="terminal-window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <pre class="portfolio__message-text"><code><span class="terminal-prompt">adyu@wired</span>:<span class="terminal-path">~/projetos</span>$ echo $STATUS
+
+<span class="highlight-block">╔══════════════════════════════════════════════════════╗
+║  Estou desenvolvendo novos projetos que futuramente  ║
+║  serão linkados aqui.                                ║
+╚══════════════════════════════════════════════════════╝</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: CONTATO -->
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="section__terminal-label"><span class="terminal-prompt">~$</span> nano mensagem.txt</div>
+        <h2 class="section__title">Contato</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="form-name" class="form-label"><span class="terminal-prompt">&gt;</span> Nome</label>
+            <input type="text" id="form-name" name="name" class="form-input" placeholder="Seu nome completo" autocomplete="name" required>
+            <span class="form-error" id="error-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="form-email" class="form-label"><span class="terminal-prompt">&gt;</span> E-mail</label>
+            <input type="email" id="form-email" name="email" class="form-input" placeholder="usuario@dominio.com" autocomplete="email" required>
+            <span class="form-error" id="error-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="form-message" class="form-label"><span class="terminal-prompt">&gt;</span> Mensagem</label>
+            <textarea id="form-message" name="message" class="form-input form-input--textarea" placeholder="Escreva sua mensagem aqui..." rows="5" required></textarea>
+            <span class="form-error" id="error-message"></span>
+          </div>
+          <button type="submit" id="form-submit" class="form-submit"><span class="terminal-prompt">~$</span> enviar_mensagem <span class="blink">_</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text"><span class="terminal-prompt">&gt;</span> © <span id="footer-year"></span> adyu — Todos os direitos reservados.</p>
+      <p class="footer__sub">Construído com HTML, CSS e JavaScript puros.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONFIRMAÇÃO (estilo terminal) -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <div class="modal__titlebar">
+        <div class="terminal-window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="modal__titlebar-text" id="modal-title">terminal — mensagem</span>
+      </div>
+      <div class="modal__body">
+        <p class="modal__line"><span class="terminal-prompt">adyu@wired</span>:<span class="terminal-path">~</span>$ ./enviar_mensagem.sh</p>
+        <p class="modal__line modal__line--output">Conectando ao servidor...</p>
+        <p class="modal__line modal__line--success">✔ Mensagem enviada com sucesso!</p>
+        <p class="modal__line modal__line--cursor"><span class="terminal-prompt">adyu@wired</span>:<span class="terminal-path">~</span>$ <span class="blink">_</span></p>
+      </div>
+      <div class="modal__actions">
+        <button id="modal-close" class="modal__close-btn">[OK] — Fechar terminal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
